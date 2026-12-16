@@ -46,17 +46,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -f build-apk.sh ]]; then
-            unzip -q source-import.zip -d source
-            cd source
-          fi
           bash build-apk.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: sunextract-test-apk
           path: |
-            **/build/*-test.apk
-            **/build/SHA256SUMS
-            **/build/apk-info.txt
+            build/*-test.apk
+            build/SHA256SUMS
+            build/apk-info.txt
           if-no-files-found: error
           retention-days: 7
